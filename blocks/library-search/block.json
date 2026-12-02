@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.4/block.json",
+  "apiVersion": 3,
+  "name": "tadl/library-search",
+  "title": "Library Search",
+  "description": "Show the search configured in Appearance → TADL Options.",
+  "category": "theme",
+  "icon": "search",
+  "textdomain": "tadl",
+  "supports": {
+    "html": false,
+    "multiple": false
+  },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.4/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": { "contentSize": "46rem", "wideSize": "71.25rem" },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "navy", "name": "TADL Navy", "color": "#0b2f57" },
+        { "slug": "teal", "name": "TADL Teal", "color": "#07846c" },
+        { "slug": "green", "name": "TADL Green", "color": "#4b810b" },
+        { "slug": "gold", "name": "TADL Gold", "color": "#f5b506" },
+        { "slug": "blue", "name": "TADL Blue", "color": "#49688e" },
+        { "slug": "purple", "name": "TADL Purple", "color": "#684198" },
+        { "slug": "orange", "name": "TADL Orange", "color": "#d83f06" },
+        { "slug": "ink", "name": "Ink", "color": "#333333" },
+        { "slug": "mist", "name": "Mist", "color": "#eff5f4" },
+        { "slug": "white", "name": "White", "color": "#ffffff" }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        { "slug": "body", "name": "Merriweather Sans", "fontFamily": "\"Merriweather Sans\", system-ui, sans-serif" },
+        { "slug": "heading", "name": "Open Sans", "fontFamily": "\"Open Sans\", system-ui, sans-serif" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "var:preset|color|white", "text": "var:preset|color|ink" },
+    "typography": { "fontFamily": "var:preset|font-family|body", "fontSize": "1.0625rem", "lineHeight": "1.62" },
+    "spacing": { "blockGap": "1.25rem" },
+    "elements": {
+      "heading": {
+        "color": { "text": "var:preset|color|navy" },
+        "typography": { "fontFamily": "var:preset|font-family|heading", "fontWeight": "700", "lineHeight": "1.16" }
+      },
+      "h1": { "typography": { "fontSize": "clamp(2.25rem, 1.7rem + 2vw, 3rem)", "letterSpacing": "-0.028em" } },
+      "h2": { "typography": { "fontSize": "clamp(1.625rem, 1.35rem + 1.1vw, 2rem)", "letterSpacing": "-0.018em" } },
+      "h3": { "typography": { "fontSize": "1.375rem" } },
+      "link": { "color": { "text": "var:preset|color|blue" } },
+      "button": {
+        "color": { "background": "var:preset|color|navy", "text": "var:preset|color|white" },
+        "border": { "radius": "0.375rem" },
+        "spacing": { "padding": { "top": "0.65rem", "right": "1.125rem", "bottom": "0.65rem", "left": "1.125rem" } },
+        "typography": { "fontFamily": "var:preset|font-family|heading", "fontWeight": "700" }
+      }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Library header", "area": "header" },
+    { "name": "footer", "title": "Library footer", "area": "footer" }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "theme",
+  "slug": "tadl",
+  "package_paths": ["style.css", "functions.php", "theme.json", "templates/", "parts/", "patterns/", "blocks/", "assets/", "includes/", "screenshot.png", "readme.txt"]
+}

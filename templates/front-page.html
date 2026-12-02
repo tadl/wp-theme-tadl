@@ -1,0 +1,35 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","className":"tadl-home","layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull tadl-home">
+	<!-- wp:pattern {"slug":"tadl/welcome"} /-->
+	<!-- wp:pattern {"slug":"tadl/library-links"} /-->
+	<!-- wp:post-content {"align":"wide","className":"tadl-front-content","layout":{"type":"constrained"}} /-->
+
+	<!-- wp:group {"tagName":"section","align":"wide","className":"tadl-news","layout":{"type":"constrained"}} -->
+	<section class="wp-block-group alignwide tadl-news">
+		<!-- wp:heading {"align":"wide"} -->
+		<h2 class="wp-block-heading alignwide">News &amp; Updates</h2>
+		<!-- /wp:heading -->
+
+		<!-- wp:query {"queryId":1,"query":{"perPage":3,"postType":"post","order":"desc","orderBy":"date","inherit":false},"align":"wide"} -->
+		<div class="wp-block-query alignwide">
+			<!-- wp:post-template {"className":"tadl-post-grid","layout":{"type":"grid","columnCount":3}} -->
+				<!-- wp:post-featured-image {"aspectRatio":"3/2"} /-->
+				<!-- wp:post-date /-->
+				<!-- wp:post-title {"level":3,"isLink":true} /-->
+				<!-- wp:post-excerpt {"excerptLength":24} /-->
+			<!-- /wp:post-template -->
+			<!-- wp:query-no-results -->
+				<!-- wp:paragraph -->
+				<p>Check back for library news and updates.</p>
+				<!-- /wp:paragraph -->
+			<!-- /wp:query-no-results -->
+		</div>
+		<!-- /wp:query -->
+	</section>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

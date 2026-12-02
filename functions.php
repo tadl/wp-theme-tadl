@@ -1,0 +1,99 @@
+<?php
+/**
+ * Set up the TADL block theme.
+ *
+ * @package TADL
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+( require __DIR__ . '/includes/tadl-theme-updates.php' )( __DIR__ );
+require __DIR__ . '/includes/theme-options.php';
+
+function tadl_theme_setup() {
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'style.css' );
+}
+add_action( 'after_setup_theme', 'tadl_theme_setup' );
+
+function tadl_register_theme_blocks() {
+	register_block_type( __DIR__ . '/blocks/library-search' );
+}
+add_action( 'init', 'tadl_register_theme_blocks' );
+
+function tadl_enqueue_theme_styles() {
+	wp_enqueue_style( 'tadl', get_theme_file_uri( 'style.css' ), array(), wp_get_theme( get_template() )->get( 'Version' ) );
+}
+add_action( 'wp_enqueue_scripts', 'tadl_enqueue_theme_styles' );
+
+/**
+ * Send the header's Catalog searches to Aspen. WordPress handles Website searches.
+ */
+function tadl_redirect_catalog_search() {
+	if ( ! is_search() || ( $_GET['tadl_search_scope'] ?? '' ) !== 'catalog' ||
+		! in_array( tadl_get_search_mode(), array( 'both', 'catalog' ), true ) ) {
+		return;
+	}
+
+	$terms = get_query_var( 's' );
+	if ( ! is_string( $terms ) || '' === trim( $terms ) ) {
+		return;
+	}
+
+	// The destination is fixed. Only the search term comes from the request.
+	$catalog_url = add_query_arg(
+		array(
+			'lookfor'     => rawurlencode( trim( $terms ) ),
+			'searchIndex' => 'Keyword',
+		),
+		'https://discover.tadl.org/Union/Search'
+	);
+	nocache_headers();
+	wp_redirect( $catalog_url );
+	exit;
+}
+add_action( 'template_redirect', 'tadl_redirect_catalog_search', 9 );
+
+/**
+ * Show the selected Page's blocks on a static homepage. On the posts homepage,
+ * the main query can point at the first post when the Post Content block renders.
+ */
+function tadl_render_static_homepage_content( $pre_render, $block ) {
+	if ( 'core/post-content' === $block['blockName'] &&
+		'tadl-front-content' === ( $block['attrs']['className'] ?? '' ) &&
+		is_front_page() && ! is_page() ) {
+		return '';
+	}
+
+	return $pre_render;
+}
+add_filter( 'pre_render_block', 'tadl_render_static_homepage_content', 10, 2 );
+
+/**
+ * Apply section visibility to the theme's default blocks and patterns.
+ */
+function tadl_render_visible_sections( $pre_render, $block ) {
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( null !== $pre_render || '' === $class_name ) {
+		return $pre_render;
+	}
+
+	$sections = array(
+		'tadl-utilities' => 'utility_links',
+		'tadl-nav-row'   => 'primary_navigation',
+		'tadl-branches'  => 'branch_graphic',
+	);
+	if ( is_front_page() ) {
+		$sections['tadl-services'] = 'library_services';
+		$sections['tadl-news']     = 'news_updates';
+	}
+
+	foreach ( preg_split( '/\s+/', $class_name ) as $class ) {
+		if ( isset( $sections[ $class ] ) && ! tadl_get_section_visibility()[ $sections[ $class ] ] ) {
+			return '';
+		}
+	}
+
+	return $pre_render;
+}
+add_filter( 'pre_render_block', 'tadl_render_visible_sections', 10, 2 );

@@ -1,0 +1,619 @@
+/*
+Theme Name: TADL
+Description: A WordPress block theme based on the Traverse Area District Library website.
+Version: 0.1.0
+Requires at least: 6.4
+Requires PHP: 7.4
+Author: Traverse Area District Library
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: tadl
+Update URI: https://wordpress.tools.tadl.org/themes/tadl
+*/
+
+@font-face {
+	font-family: "Merriweather Sans";
+	src: url("assets/fonts/merriweather-sans.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 300 800;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Merriweather Sans";
+	src: url("assets/fonts/merriweather-sans-italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 300 800;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Open Sans";
+	src: url("assets/fonts/open-sans.woff2") format("woff2");
+	font-weight: 300 800;
+	font-display: swap;
+}
+
+:root {
+	--tadl-gutter: clamp(1.125rem, 4vw, 2rem);
+	--tadl-rule: #d1dfdf;
+	--tadl-muted: #4e6272;
+	--tadl-radius: 0.625rem;
+	--tadl-focus: #13627b;
+}
+
+body {
+	overflow-wrap: break-word;
+}
+
+.wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+.wp-site-blocks main {
+	flex: 1;
+}
+
+:focus-visible {
+	outline: 3px solid var(--tadl-focus);
+	outline-offset: 3px;
+}
+
+.tadl-masthead :focus-visible,
+.tadl-footer :focus-visible,
+.tadl-hero-copy :focus-visible {
+	outline-color: var(--wp--preset--color--gold);
+}
+
+a {
+	text-underline-offset: 0.18em;
+}
+
+.tadl-shell {
+	box-sizing: border-box;
+	width: min(calc(100% - 2 * var(--tadl-gutter)), var(--wp--style--global--wide-size));
+	margin-inline: auto;
+}
+
+.tadl-masthead {
+	color: var(--wp--preset--color--white);
+	background: var(--wp--preset--color--teal) url("assets/header-bg.jpg") center top / cover no-repeat;
+}
+
+.tadl-header > * + * {
+	margin-block-start: 0;
+}
+
+.tadl-masthead-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 1.5rem;
+	min-height: 7rem;
+	padding-block: 0.85rem;
+}
+
+.tadl-brand {
+	margin: 0;
+}
+
+.tadl-brand a {
+	display: block;
+	border-radius: 0.2rem;
+}
+
+.tadl-brand img {
+	display: block;
+	width: clamp(11.375rem, 18vw, 14rem);
+	height: auto;
+}
+
+.tadl-utilities {
+	gap: 0.5rem;
+	margin: 0;
+}
+
+.tadl-utilities .wp-block-button__link {
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--navy);
+	font-size: 0.875rem;
+	padding: 0.55rem 0.8rem;
+}
+
+.tadl-utilities .tadl-account .wp-block-button__link {
+	background: var(--wp--preset--color--gold);
+}
+
+.tadl-utilities .wp-block-button__link:hover {
+	box-shadow: 0 0 0 2px var(--wp--preset--color--navy) inset;
+	text-decoration: underline;
+}
+
+.tadl-nav-row {
+	position: relative;
+	z-index: 2;
+	border-block-end: 1px solid var(--tadl-rule);
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--navy);
+}
+
+.tadl-navigation {
+	min-height: 3.25rem;
+	font: 700 1rem / 1.3 var(--wp--preset--font-family--heading);
+}
+
+.tadl-navigation .wp-block-navigation__container {
+	gap: 0.5rem clamp(1rem, 3vw, 2rem);
+}
+
+.tadl-navigation .wp-block-navigation-item__content {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 2.75rem;
+	padding: 0.25rem 0.15rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.tadl-navigation .wp-block-navigation-item__content:hover {
+	text-decoration: underline;
+}
+
+.tadl-navigation .wp-block-navigation__container > li:first-child {
+	scroll-margin-inline-start: var(--tadl-gutter);
+}
+
+.tadl-navigation .has-child .wp-block-navigation__submenu-container {
+	min-width: 14rem;
+	border: 1px solid var(--tadl-rule);
+	border-radius: 0 0 var(--tadl-radius) var(--tadl-radius);
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--navy);
+	box-shadow: 0 0.65rem 1.5rem rgba(11, 47, 87, 0.13);
+}
+
+.tadl-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	display: flex;
+	padding-inline: 0.85rem;
+	font-weight: 600;
+}
+
+.tadl-navigation .wp-block-navigation__responsive-container-open {
+	align-items: center;
+	min-height: 2.75rem;
+	gap: 0.5rem;
+}
+
+.tadl-navigation .wp-block-navigation__responsive-container-open:has(svg)::after {
+	content: attr(aria-label);
+}
+
+.tadl-search-row {
+	background: var(--wp--preset--color--mist);
+	border-block-end: 1px solid var(--tadl-rule);
+}
+
+.tadl-search {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem 1.5rem;
+	padding-block: 0.75rem;
+	color: var(--wp--preset--color--navy);
+}
+
+.tadl-search-scopes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin: 0;
+	border: 0;
+	padding: 0;
+	font: 700 0.875rem / 1.35 var(--wp--preset--font-family--heading);
+}
+
+.tadl-search-scopes label {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 2rem;
+	cursor: pointer;
+}
+
+.tadl-search-scopes input {
+	margin: 0;
+	width: 1rem;
+	height: 1rem;
+	accent-color: var(--wp--preset--color--navy);
+	cursor: pointer;
+}
+
+.tadl-search-controls {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+}
+
+.tadl-search-field {
+	flex: 1;
+	min-width: 0;
+}
+
+.tadl-search-field input {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	min-height: 2.75rem;
+	border: 1px solid #8da9ad;
+	border-inline-end: 0;
+	border-radius: 0.35rem 0 0 0.35rem;
+	padding: 0.55rem 0.85rem;
+	color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--white);
+	font: 1rem / 1.4 var(--wp--preset--font-family--body);
+}
+
+.tadl-search-field input::placeholder {
+	color: var(--tadl-muted);
+	opacity: 1;
+}
+
+.tadl-search button {
+	min-height: 2.75rem;
+	border: 1px solid transparent;
+	border-radius: 0 0.35rem 0.35rem 0;
+	padding: 0.55rem clamp(0.85rem, 3vw, 1.5rem);
+	color: var(--wp--preset--color--white);
+	background: var(--wp--preset--color--navy);
+	font: 700 0.9375rem / 1.4 var(--wp--preset--font-family--heading);
+	cursor: pointer;
+}
+
+.tadl-search button:hover {
+	background: #224f74;
+}
+
+.tadl-home,
+.tadl-interior {
+	padding-inline: var(--tadl-gutter);
+}
+
+.tadl-home {
+	padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 5rem);
+}
+
+.tadl-interior {
+	padding-block: clamp(2.25rem, 5vw, 4.25rem) clamp(3.5rem, 7vw, 6rem);
+}
+
+.tadl-hero {
+	display: grid;
+	grid-template-columns: 0.95fr 1.05fr;
+	overflow: hidden;
+	border-radius: var(--tadl-radius);
+	background: var(--wp--preset--color--navy);
+}
+
+.tadl-hero-copy {
+	box-sizing: border-box;
+	align-content: center;
+	min-width: 0;
+	padding: clamp(1.5rem, 4.1vw, 3.65rem);
+	color: var(--wp--preset--color--white);
+}
+
+.tadl-hero-copy h1 {
+	margin-block: 0 0.8rem;
+	color: inherit;
+	font-size: clamp(2.15rem, 1.1rem + 3.2vw, 3.55rem);
+	line-height: 1.05;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
+}
+
+.tadl-hero-copy p {
+	max-width: 34ch;
+	margin-block: 0 1.4rem;
+	color: #edf4f7;
+}
+
+.tadl-hero-copy .wp-block-button__link {
+	color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--gold);
+}
+
+.tadl-hero-copy .wp-block-button__link:hover {
+	background: #ffd265;
+	text-decoration: underline;
+}
+
+.tadl-hero-photo {
+	position: relative;
+	min-height: clamp(17.5rem, 31vw, 23rem);
+	margin: 0;
+}
+
+.tadl-hero-photo img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 60%;
+}
+
+.tadl-hero-photo figcaption {
+	position: absolute;
+	inset: auto 0.5rem 0.5rem auto;
+	margin: 0;
+	border-radius: 0.25rem;
+	padding: 0.2rem 0.45rem;
+	color: white;
+	background: rgba(11, 47, 87, 0.94);
+	font-size: 0.6875rem;
+}
+
+.tadl-home > :is(.tadl-services, .tadl-news, .tadl-front-content) {
+	margin-block-start: clamp(2rem, 4.8vw, 3.5rem);
+}
+
+.tadl-services h2,
+.tadl-news h2 {
+	margin-block: 0 1rem;
+}
+
+.tadl-service-links.wp-block-buttons {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.tadl-service-links.wp-block-buttons .wp-block-button {
+	display: flex;
+	min-width: 0;
+}
+
+.tadl-service-links .wp-block-button__link {
+	--tadl-service-accent: var(--wp--preset--color--teal);
+	box-sizing: border-box;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	min-height: 4.4rem;
+	border: 1px solid var(--tadl-rule);
+	border-block-start: 0.26rem solid var(--tadl-service-accent);
+	padding: 0.75rem 0.9rem;
+	color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--white);
+	text-align: left;
+}
+
+.tadl-service-links .tadl-service-digital .wp-block-button__link {
+	--tadl-service-accent: var(--wp--preset--color--purple);
+}
+
+.tadl-service-links .tadl-service-events .wp-block-button__link {
+	--tadl-service-accent: var(--wp--preset--color--orange);
+}
+
+.tadl-service-links .tadl-service-room .wp-block-button__link {
+	--tadl-service-accent: var(--wp--preset--color--green);
+}
+
+.tadl-service-links .wp-block-button__link::after {
+	content: "";
+	width: 0.45rem;
+	height: 0.45rem;
+	flex: 0 0 0.45rem;
+	border: solid currentColor;
+	border-width: 2px 2px 0 0;
+	transform: rotate(45deg);
+}
+
+.tadl-service-links .wp-block-button__link:hover {
+	background: var(--wp--preset--color--mist);
+	text-decoration: underline;
+}
+
+.tadl-post-grid.wp-block-post-template {
+	gap: 1rem;
+}
+
+.tadl-post-grid > li {
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--tadl-rule);
+	border-radius: var(--tadl-radius);
+	padding: 1rem 1.1rem;
+}
+
+.tadl-post-grid .wp-block-post-featured-image {
+	margin: -1rem -1.1rem 1rem;
+}
+
+.tadl-post-grid .wp-block-post-title {
+	margin-block: 0.35rem 0;
+}
+
+.tadl-post-grid .wp-block-post-excerpt {
+	margin-block-start: 0.55rem;
+	font-size: 0.9375rem;
+}
+
+.tadl-post-grid .wp-block-post-excerpt__excerpt {
+	margin-block: 0;
+}
+
+.tadl-post-list > li {
+	border-block-end: 1px solid var(--tadl-rule);
+	padding-block: 1.2rem;
+}
+
+.tadl-post-list .wp-block-post-title {
+	margin-block: 0 0.4rem;
+}
+
+.tadl-post-grid .wp-block-post-date,
+.tadl-post-list .wp-block-post-date,
+.tadl-post-meta {
+	color: var(--tadl-muted);
+	font-size: 0.875rem;
+}
+
+.tadl-post-grid .wp-block-post-title a,
+.tadl-post-list .wp-block-post-title a {
+	color: var(--wp--preset--color--navy);
+	text-decoration: none;
+}
+
+.tadl-post-grid .wp-block-post-title a:hover,
+.tadl-post-list .wp-block-post-title a:hover {
+	text-decoration: underline;
+}
+
+.tadl-footer {
+	padding-block: 2.35rem 1.2rem;
+	color: var(--wp--preset--color--white);
+	background: var(--wp--preset--color--navy) url("assets/footer-bg.jpg") center top / cover no-repeat;
+}
+
+.tadl-footer-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(8rem, 1fr);
+	gap: 1.1rem;
+}
+
+.tadl-footer-grid > .wp-block-group {
+	margin-block: 0;
+}
+
+@media (min-width: 782px) {
+	.tadl-footer-grid:not(:has(.tadl-branches)) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.tadl-footer h2 {
+	margin: 0 0 0.45rem;
+	color: inherit;
+	font-size: 1.0625rem;
+}
+
+.tadl-footer a {
+	color: inherit;
+}
+
+.tadl-footer a:hover {
+	color: #ffe09c;
+}
+
+.tadl-footer p {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.8;
+}
+
+.tadl-branches {
+	align-self: start;
+	justify-self: end;
+	margin: 0;
+}
+
+.tadl-branches img {
+	display: block;
+	width: min(100%, 12rem);
+	height: auto;
+}
+
+.tadl-footer-bottom {
+	margin-block-start: 1.5rem;
+	border-block-start: 1px solid rgba(255, 255, 255, 0.45);
+	padding-block-start: 0.95rem;
+}
+
+@media (max-width: 781px) {
+	.tadl-navigation .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.tadl-navigation .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+
+	.tadl-navigation .is-menu-open .has-child .wp-block-navigation__submenu-container {
+		min-width: 0;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.tadl-service-links.wp-block-buttons {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.tadl-footer-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.tadl-branches {
+		justify-self: start;
+	}
+}
+
+@media (max-width: 600px) {
+	.tadl-masthead-inner {
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.75rem;
+		padding-block: 0.8rem 1rem;
+	}
+
+	.tadl-utilities {
+		justify-content: center;
+		gap: 0.4rem;
+	}
+
+	.tadl-utilities .wp-block-button__link {
+		font-size: 0.75rem;
+		padding: 0.6rem;
+	}
+
+	.tadl-search {
+		align-items: stretch;
+		flex-direction: column;
+		gap: 0.2rem;
+		padding-block: 0.5rem 0.75rem;
+	}
+
+	.tadl-search-single {
+		padding-block: 0.75rem;
+	}
+
+	.tadl-hero {
+		grid-template-columns: 1fr;
+	}
+
+	.tadl-hero-photo {
+		min-height: 0;
+		aspect-ratio: 16 / 9;
+	}
+
+	.tadl-post-grid.wp-block-post-template {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 350px) {
+	.tadl-service-links.wp-block-buttons {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
