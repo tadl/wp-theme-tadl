@@ -1,0 +1,561 @@
+@font-face {
+	font-family: "TADL Options Open Sans";
+	src: url("fonts/open-sans.woff2") format("woff2");
+	font-weight: 300 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+.tadl-options {
+	--tadl-admin-navy: #0b2f57;
+	--tadl-admin-ink: #142c46;
+	--tadl-admin-muted: #4b6076;
+	--tadl-admin-line: #d6e0e6;
+	--tadl-admin-surface: #fff;
+	--tadl-admin-soft: #f2f6f8;
+	--tadl-admin-accent: #096b58;
+	--tadl-admin-accent-soft: #e9f5f1;
+	--tadl-admin-focus: #0d6982;
+	--tadl-admin-gold: #f5b506;
+	--tadl-admin-radius: 0.875rem;
+	--tadl-admin-shadow: 0 2px 4px #0b2f5707, 0 8px 24px #0b2f5709;
+	max-inline-size: 76rem;
+	margin-block: 1.5rem 2.5rem;
+	margin-inline: 1.25rem 1.75rem;
+	color: var(--tadl-admin-ink);
+	font: 0.875rem/1.5 "TADL Options Open Sans", system-ui, sans-serif;
+}
+
+.tadl-options *,
+.tadl-options *::before,
+.tadl-options *::after {
+	box-sizing: border-box;
+}
+
+.tadl-options [hidden] {
+	display: none;
+}
+
+.tadl-options :is(a, input, button) {
+	scroll-margin-block-end: 5rem;
+}
+
+.tadl-options :focus-visible {
+	outline: 3px solid var(--tadl-admin-focus);
+	outline-offset: 3px;
+	box-shadow: none;
+}
+
+.tadl-options-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem 2rem;
+	min-block-size: 8.25rem;
+	border-radius: var(--tadl-admin-radius);
+	padding: clamp(1.15rem, 3vw, 2rem);
+	color: white;
+	background: var(--tadl-admin-navy) url("header-bg.jpg") center / cover no-repeat;
+	box-shadow: var(--tadl-admin-shadow);
+}
+
+.tadl-options-heading {
+	display: flex;
+	align-items: center;
+	gap: clamp(1rem, 3vw, 1.7rem);
+	min-inline-size: 0;
+}
+
+.tadl-options-wordmark {
+	display: block;
+	inline-size: clamp(6rem, 10vw, 8.4rem);
+	block-size: auto;
+	flex: 0 0 auto;
+}
+
+.tadl-options-heading > :last-child:not(.tadl-options-wordmark) {
+	border-inline-start: 1px solid #ffffff4d;
+	padding-inline-start: clamp(1rem, 3vw, 1.7rem);
+}
+
+.tadl-options-header h1 {
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+	font-weight: 750;
+	line-height: 1.12;
+	letter-spacing: -0.04em;
+}
+
+.tadl-options-header p {
+	margin: 0.5rem 0 0;
+	color: #e2edf6;
+	font-size: 0.875rem;
+}
+
+.tadl-options .tadl-options-preview,
+.tadl-options .tadl-options-save {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	inline-size: fit-content;
+	min-block-size: 2.7rem;
+	border: 1px solid transparent;
+	border-radius: 0.5rem;
+	padding: 0.55rem 0.95rem;
+	font: 700 0.875rem/1.3 "TADL Options Open Sans", system-ui, sans-serif;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.tadl-options .tadl-options-preview {
+	border-color: #ffffff66;
+	color: white;
+	background: #ffffff15;
+}
+
+.tadl-options .tadl-options-preview:hover {
+	border-color: white;
+	background: #ffffff25;
+}
+
+.tadl-options .tadl-options-preview:focus-visible {
+	outline-color: var(--tadl-admin-gold);
+}
+
+.tadl-options .tadl-options-preview .dashicons {
+	inline-size: 1rem;
+	block-size: 1rem;
+	font-size: 1rem;
+}
+
+.tadl-options-layout {
+	display: grid;
+	grid-template-columns: minmax(10.5rem, 13.5rem) minmax(0, 1fr);
+	align-items: start;
+	gap: clamp(1rem, 2.5vw, 1.6rem);
+	margin-block-start: 1.5rem;
+}
+
+.tadl-options-nav {
+	position: sticky;
+	inset-block-start: 3.5rem;
+	display: grid;
+	gap: 0.25rem;
+	border: 1px solid var(--tadl-admin-line);
+	border-radius: var(--tadl-admin-radius);
+	padding: 0.5rem;
+	background: var(--tadl-admin-surface);
+	box-shadow: var(--tadl-admin-shadow);
+}
+
+.tadl-options-nav a {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-block-size: 2.85rem;
+	border-radius: 0.55rem;
+	padding: 0.55rem 0.7rem;
+	color: var(--tadl-admin-ink);
+	font-weight: 650;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.tadl-options-nav a .dashicons {
+	color: var(--tadl-admin-muted);
+}
+
+.tadl-options-nav a:hover {
+	background: var(--tadl-admin-soft);
+}
+
+.tadl-options-nav a[aria-current="location"] {
+	color: white;
+	background: var(--tadl-admin-navy);
+}
+
+.tadl-options-nav a[aria-current="location"] .dashicons {
+	color: #cfe4f5;
+}
+
+.tadl-options-main,
+.tadl-options-panel {
+	min-inline-size: 0;
+}
+
+.tadl-options-panel + .tadl-options-panel:not([hidden]) {
+	margin-block-start: 1.75rem;
+}
+
+.tadl-options[data-tadl-enhanced] .tadl-options-panel:not([hidden]) {
+	margin-block-start: 0;
+}
+
+.tadl-options-panel-heading {
+	margin-block: 0 1.1rem;
+}
+
+.tadl-options-panel-heading h2 {
+	margin: 0;
+	color: var(--tadl-admin-ink);
+	font-size: clamp(1.2rem, 2vw, 1.5rem);
+	font-weight: 750;
+	line-height: 1.18;
+	letter-spacing: -0.025em;
+}
+
+.tadl-options-panel-heading p {
+	margin: 0.35rem 0 0;
+	color: var(--tadl-admin-muted);
+	font-size: 0.875rem;
+}
+
+.tadl-options-card {
+	min-inline-size: 0;
+	border: 1px solid var(--tadl-admin-line);
+	border-radius: var(--tadl-admin-radius);
+	padding: clamp(0.9rem, 2.5vw, 1.35rem);
+	background: var(--tadl-admin-surface);
+	box-shadow: var(--tadl-admin-shadow);
+}
+
+.tadl-options-card + .tadl-options-card {
+	margin-block-start: 1rem;
+}
+
+.tadl-options-card fieldset {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.tadl-options-card h3,
+.tadl-options-card legend {
+	margin: 0;
+	padding: 0;
+	color: var(--tadl-admin-ink);
+	font-size: 0.975rem;
+	font-weight: 750;
+	line-height: 1.35;
+}
+
+.tadl-options-radio-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.625rem;
+	margin-block-start: 0.8rem;
+}
+
+.tadl-options-radio {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-content: start;
+	align-items: start;
+	gap: 0.2rem 0.6rem;
+	min-block-size: 4.35rem;
+	border: 1px solid var(--tadl-admin-line);
+	border-radius: 0.625rem;
+	padding: 0.65rem 0.75rem;
+	cursor: pointer;
+}
+
+.tadl-options-radio:hover,
+.tadl-options-shortcut:hover {
+	border-color: #7993ab;
+	background: var(--tadl-admin-soft);
+}
+
+.tadl-options-radio:has(input:checked) {
+	border-color: var(--tadl-admin-accent);
+	background: var(--tadl-admin-accent-soft);
+	box-shadow: inset 0 0 0 1px var(--tadl-admin-accent);
+}
+
+.tadl-options-radio input[type="radio"] {
+	grid-column: 1;
+	grid-row: 1;
+	appearance: auto;
+	inline-size: 1rem;
+	block-size: 1rem;
+	margin: 0.15rem 0 0;
+	accent-color: var(--tadl-admin-accent);
+}
+
+.tadl-options-radio input[type="radio"]::before {
+	content: none;
+}
+
+.tadl-options-radio > :not(input) {
+	grid-column: 2;
+}
+
+.tadl-options-radio-title,
+.tadl-options-toggle-title,
+.tadl-options-shortcut-title {
+	display: block;
+	color: var(--tadl-admin-ink);
+	font-size: 0.875rem;
+	font-weight: 720;
+	line-height: 1.35;
+}
+
+.tadl-options-radio-description,
+.tadl-options-toggle-description,
+.tadl-options-shortcut-description {
+	display: block;
+	margin: 0.22rem 0 0;
+	color: var(--tadl-admin-muted);
+	font-size: 0.82rem;
+	line-height: 1.45;
+}
+
+.tadl-options-toggle-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem 1.25rem;
+	min-block-size: 3.3rem;
+	padding-block: 0.6rem;
+	cursor: pointer;
+}
+
+.tadl-options-toggle-row ~ .tadl-options-toggle-row {
+	border-block-start: 1px solid var(--tadl-admin-line);
+}
+
+.tadl-options-card h3 ~ .tadl-options-toggle-row:first-of-type {
+	margin-block-start: 0.35rem;
+}
+
+.tadl-options-toggle-row:last-child {
+	padding-block-end: 0.15rem;
+}
+
+.tadl-options-switch {
+	position: relative;
+	display: grid;
+	place-content: center;
+	inline-size: 2.75rem;
+	block-size: 2rem;
+	flex: 0 0 auto;
+}
+
+.tadl-options-switch input[type="checkbox"] {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.tadl-options-switch-track {
+	position: relative;
+	inline-size: 2.65rem;
+	block-size: 1.45rem;
+	border: 1px solid #77889b;
+	border-radius: 999px;
+	background: #77889b;
+	pointer-events: none;
+}
+
+.tadl-options-switch-track::before {
+	position: absolute;
+	inset-block-start: 0.15rem;
+	inset-inline-start: 0.15rem;
+	inline-size: 1.02rem;
+	block-size: 1.02rem;
+	border-radius: 50%;
+	background: white;
+	content: "";
+	transition: inset-inline-start 140ms ease-out;
+}
+
+.tadl-options-switch input:checked + .tadl-options-switch-track {
+	border-color: var(--tadl-admin-accent);
+	background: var(--tadl-admin-accent);
+}
+
+.tadl-options-switch input:checked + .tadl-options-switch-track::before {
+	inset-inline-start: 1.33rem;
+}
+
+.tadl-options-switch input:focus-visible + .tadl-options-switch-track {
+	outline: 3px solid var(--tadl-admin-focus);
+	outline-offset: 3px;
+}
+
+.tadl-options-shortcuts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.tadl-options-shortcut {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 0.65rem;
+	min-block-size: 5.2rem;
+	border: 1px solid var(--tadl-admin-line);
+	border-radius: 0.65rem;
+	padding: 0.85rem;
+	color: var(--tadl-admin-ink);
+	background: var(--tadl-admin-surface);
+	text-decoration: none;
+}
+
+.tadl-options-shortcut > .dashicons:first-child {
+	display: grid;
+	place-items: center;
+	inline-size: 2.15rem;
+	block-size: 2.15rem;
+	border-radius: 0.5rem;
+	color: var(--tadl-admin-accent);
+	background: var(--tadl-admin-accent-soft);
+}
+
+.tadl-options-shortcut-pages {
+	grid-column: 1 / -1;
+	border-color: #c5ded6;
+	background: linear-gradient(110deg, var(--tadl-admin-accent-soft), white 85%);
+}
+
+.tadl-options-shortcut-pages > .dashicons:first-child {
+	color: white;
+	background: var(--tadl-admin-accent);
+}
+
+.tadl-options-shortcut:hover .tadl-options-shortcut-title {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.tadl-options-shortcut-arrow {
+	align-self: center;
+	color: var(--tadl-admin-muted);
+}
+
+.tadl-options-actions {
+	position: sticky;
+	z-index: 2;
+	inset-block-end: 0.65rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: end;
+	gap: 0.6rem 1rem;
+	margin-block: 1rem 0;
+	border: 1px solid var(--tadl-admin-line);
+	border-radius: var(--tadl-admin-radius);
+	padding: 0.55rem 0.7rem;
+	background: var(--tadl-admin-surface);
+	box-shadow: var(--tadl-admin-shadow);
+}
+
+.tadl-options-actions [data-tadl-dirty] {
+	color: #674900;
+	font-weight: 650;
+}
+
+.tadl-options-actions [data-tadl-dirty]::before {
+	display: inline-block;
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	margin-inline-end: 0.4em;
+	border-radius: 50%;
+	background: #a27100;
+	content: "";
+}
+
+.tadl-options .tadl-options-save {
+	border-color: var(--tadl-admin-navy);
+	color: white;
+	background: var(--tadl-admin-navy);
+	cursor: pointer;
+}
+
+.tadl-options .tadl-options-save:hover {
+	border-color: #214f75;
+	color: white;
+	background: #214f75;
+}
+
+@media (max-width: 960px) {
+	.tadl-options {
+		margin-inline: 0.9rem 1.15rem;
+	}
+
+	.tadl-options-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+	}
+
+	.tadl-options-nav {
+		position: static;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.tadl-options {
+		margin-block-start: 0.75rem;
+		margin-inline: 0.65rem;
+	}
+
+	.tadl-options-header {
+		gap: 0.8rem;
+	}
+
+	.tadl-options-heading {
+		gap: 0.65rem;
+	}
+
+	.tadl-options-wordmark {
+		inline-size: clamp(3.85rem, 17vw, 5.85rem);
+	}
+
+	.tadl-options-heading > :last-child:not(.tadl-options-wordmark) {
+		padding-inline-start: 0.65rem;
+	}
+
+	.tadl-options-nav {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.tadl-options-radio-grid,
+	.tadl-options-shortcuts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tadl-options-switch-track::before {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.tadl-options-radio:has(input:checked),
+	.tadl-options-nav a[aria-current="location"] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+
+	.tadl-options-switch input[type="checkbox"] {
+		position: static;
+		inline-size: 1rem;
+		block-size: 1rem;
+		opacity: 1;
+	}
+
+	.tadl-options-switch-track {
+		display: none;
+	}
+}

@@ -93,50 +93,6 @@ function tadl_register_theme_options() {
 			'sanitize_callback' => 'tadl_sanitize_section_visibility',
 		)
 	);
-
-	add_settings_section( 'tadl_header_options', __( 'Header', 'tadl' ), '__return_null', 'tadl-options' );
-	add_settings_section( 'tadl_homepage_options', __( 'Homepage', 'tadl' ), '__return_null', 'tadl-options' );
-	add_settings_section( 'tadl_footer_options', __( 'Footer', 'tadl' ), '__return_null', 'tadl-options' );
-
-	add_settings_field(
-		'tadl_search_mode',
-		__( 'Header search', 'tadl' ),
-		'tadl_render_search_mode_field',
-		'tadl-options',
-		'tadl_header_options',
-		array( 'label_for' => 'tadl_search_mode' )
-	);
-
-	$visibility_fields = array(
-		'tadl_header_options'   => array(
-			'utility_links'      => __( 'Show utility links', 'tadl' ),
-			'primary_navigation' => __( 'Show primary navigation', 'tadl' ),
-		),
-		'tadl_homepage_options' => array(
-			'library_services' => __( 'Show library services', 'tadl' ),
-			'news_updates'     => __( 'Show News & Updates', 'tadl' ),
-		),
-		'tadl_footer_options'   => array(
-			'branch_graphic' => __( 'Show branch graphic', 'tadl' ),
-		),
-	);
-
-	foreach ( $visibility_fields as $section => $fields ) {
-		foreach ( $fields as $key => $label ) {
-			$id = 'tadl_show_' . $key;
-			add_settings_field(
-				$id,
-				$label,
-				'tadl_render_visibility_field',
-				'tadl-options',
-				$section,
-				array(
-					'label_for' => $id,
-					'key'       => $key,
-				)
-			);
-		}
-	}
 }
 add_action( 'admin_init', 'tadl_register_theme_options' );
 
@@ -148,36 +104,188 @@ add_filter(
 );
 
 function tadl_add_theme_options_page() {
-	add_theme_page(
+	$page_hook = add_theme_page(
 		__( 'TADL Options', 'tadl' ),
 		__( 'TADL Options', 'tadl' ),
 		'edit_theme_options',
 		'tadl-options',
 		'tadl_render_theme_options_page'
 	);
+	if ( $page_hook ) {
+		add_action(
+			'admin_enqueue_scripts',
+			static function ( $hook_suffix ) use ( $page_hook ) {
+				if ( $page_hook !== $hook_suffix ) {
+					return;
+				}
+
+				$version = wp_get_theme( get_template() )->get( 'Version' );
+				wp_enqueue_style( 'tadl-options-admin', get_theme_file_uri( 'assets/options-admin.css' ), array( 'dashicons' ), $version );
+				wp_enqueue_script( 'tadl-options-admin', get_theme_file_uri( 'assets/options-admin.js' ), array(), $version, true );
+			}
+		);
+	}
 }
 add_action( 'admin_menu', 'tadl_add_theme_options_page' );
 
+function tadl_theme_options_sections() {
+	return array(
+		'header'   => array(
+			'title'       => __( 'Header', 'tadl' ),
+			'description' => __( 'Set what visitors can search and which links appear at the top of the site.', 'tadl' ),
+			'icon'        => 'dashicons-layout',
+			'card_title'  => __( 'Header links', 'tadl' ),
+			'fields'      => array(
+				'utility_links'      => array(
+					__( 'Show utility links', 'tadl' ),
+					__( 'Hours & Locations, How Do I?, and My Account.', 'tadl' ),
+				),
+				'primary_navigation' => array(
+					__( 'Show primary navigation', 'tadl' ),
+					__( 'Display the main library menu below the wordmark.', 'tadl' ),
+				),
+			),
+		),
+		'homepage' => array(
+			'title'       => __( 'Homepage', 'tadl' ),
+			'description' => __( 'Choose which sections to show on the front page.', 'tadl' ),
+			'icon'        => 'dashicons-admin-home',
+			'card_title'  => __( 'Front page sections', 'tadl' ),
+			'fields'      => array(
+				'library_services' => array(
+					__( 'Show library services', 'tadl' ),
+					__( 'Display quick links to library services and resources.', 'tadl' ),
+				),
+				'news_updates'     => array(
+					__( 'Show News & Updates', 'tadl' ),
+					__( 'Display the latest WordPress posts on the front page.', 'tadl' ),
+				),
+			),
+		),
+		'footer'   => array(
+			'title'       => __( 'Footer', 'tadl' ),
+			'description' => __( 'Control what appears alongside the footer links.', 'tadl' ),
+			'icon'        => 'dashicons-align-wide',
+			'card_title'  => __( 'Footer artwork', 'tadl' ),
+			'fields'      => array(
+				'branch_graphic' => array(
+					__( 'Show branch graphic', 'tadl' ),
+					__( 'Display the illustrated link to library locations.', 'tadl' ),
+				),
+			),
+		),
+		'editor'   => array(
+			'title'       => __( 'Site Editor', 'tadl' ),
+			'description' => __( 'Edit individual pages and manage the shared design of the site.', 'tadl' ),
+			'icon'        => 'dashicons-admin-customizer',
+		),
+	);
+}
+
 function tadl_render_search_mode_field() {
-	$mode = tadl_get_search_mode();
+	$mode         = tadl_get_search_mode();
+	$descriptions = array(
+		'both'    => __( 'Let visitors choose between the two search destinations.', 'tadl' ),
+		'catalog' => __( 'Search the library catalog for books and other materials.', 'tadl' ),
+		'website' => __( 'Search pages and posts on this WordPress site.', 'tadl' ),
+		'hidden'  => __( 'Remove the search area from the header.', 'tadl' ),
+	);
 	?>
-	<select id="tadl_search_mode" name="tadl_search_mode" aria-describedby="tadl-search-mode-description">
-		<?php foreach ( tadl_search_mode_choices() as $value => $label ) : ?>
-			<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $mode, $value ); ?>><?php echo esc_html( $label ); ?></option>
-		<?php endforeach; ?>
-	</select>
-	<p class="description" id="tadl-search-mode-description">
-		<?php esc_html_e( 'Choose which search options appear in the header. Website searches use this WordPress site.', 'tadl' ); ?>
-	</p>
+	<div class="tadl-options-card">
+		<fieldset>
+			<legend><?php esc_html_e( 'Header search', 'tadl' ); ?></legend>
+			<div class="tadl-options-radio-grid">
+				<?php foreach ( tadl_search_mode_choices() as $value => $label ) : ?>
+					<?php $id = 'tadl_search_mode_' . $value; ?>
+					<label class="tadl-options-radio" for="<?php echo esc_attr( $id ); ?>">
+						<input type="radio" id="<?php echo esc_attr( $id ); ?>" name="tadl_search_mode" value="<?php echo esc_attr( $value ); ?>"
+							aria-labelledby="<?php echo esc_attr( $id . '_title' ); ?>" aria-describedby="<?php echo esc_attr( $id . '_description' ); ?>" <?php checked( $mode, $value ); ?>>
+						<span class="tadl-options-radio-copy">
+							<span class="tadl-options-radio-title" id="<?php echo esc_attr( $id . '_title' ); ?>"><?php echo esc_html( $label ); ?></span>
+							<span class="tadl-options-radio-description" id="<?php echo esc_attr( $id . '_description' ); ?>"><?php echo esc_html( $descriptions[ $value ] ); ?></span>
+						</span>
+					</label>
+				<?php endforeach; ?>
+			</div>
+		</fieldset>
+	</div>
 	<?php
 }
 
-function tadl_render_visibility_field( $args ) {
-	$visibility = tadl_get_section_visibility();
-	$name       = 'tadl_section_visibility[' . $args['key'] . ']';
+function tadl_render_visibility_field( $key, $label, $description, $visible ) {
+	$id   = 'tadl_show_' . $key;
+	$name = 'tadl_section_visibility[' . $key . ']';
 	?>
 	<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="0">
-	<input type="checkbox" id="<?php echo esc_attr( $args['label_for'] ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1" <?php checked( $visibility[ $args['key'] ] ); ?>>
+	<label class="tadl-options-toggle-row" for="<?php echo esc_attr( $id ); ?>">
+		<span class="tadl-options-toggle-copy">
+			<span class="tadl-options-toggle-title" id="<?php echo esc_attr( $id . '_title' ); ?>"><?php echo esc_html( $label ); ?></span>
+			<span class="tadl-options-toggle-description" id="<?php echo esc_attr( $id . '_description' ); ?>"><?php echo esc_html( $description ); ?></span>
+		</span>
+		<span class="tadl-options-switch">
+			<input type="checkbox" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="1"
+				aria-labelledby="<?php echo esc_attr( $id . '_title' ); ?>" aria-describedby="<?php echo esc_attr( $id . '_description' ); ?>" <?php checked( $visible ); ?>>
+			<span class="tadl-options-switch-track" aria-hidden="true"></span>
+		</span>
+	</label>
+	<?php
+}
+
+function tadl_render_editor_shortcuts( $preview ) {
+	$editor    = admin_url( 'site-editor.php' );
+	$shortcuts = array(
+		'template-parts' => array(
+			'url'         => add_query_arg( $preview + array( 'postType' => 'wp_template_part' ), $editor ),
+			'icon'        => 'dashicons-layout',
+			'title'       => __( 'Header and footer', 'tadl' ),
+			'description' => __( 'Edit the logo, utility links, and footer content.', 'tadl' ),
+		),
+		'navigation' => array(
+			'url'         => add_query_arg( $preview + array( 'postType' => 'wp_navigation' ), $editor ),
+			'icon'        => 'dashicons-menu',
+			'title'       => __( 'Navigation', 'tadl' ),
+			'description' => __( 'Manage menus and menu links.', 'tadl' ),
+		),
+		'styles' => array(
+			'url'         => add_query_arg( $preview + array( 'path' => '/wp_global_styles' ), $editor ),
+			'icon'        => 'dashicons-admin-appearance',
+			'title'       => __( 'Global styles', 'tadl' ),
+			'description' => __( 'Set site-wide colors, typography, and spacing.', 'tadl' ),
+		),
+		'templates' => array(
+			'url'         => add_query_arg( $preview + array( 'postType' => 'wp_template' ), $editor ),
+			'icon'        => 'dashicons-screenoptions',
+			'title'       => __( 'Templates', 'tadl' ),
+			'description' => __( 'Edit shared layouts for pages, posts, and archives.', 'tadl' ),
+		),
+	);
+
+	if ( current_user_can( 'edit_pages' ) ) {
+		$shortcuts = array(
+			'pages' => array(
+				'url'         => add_query_arg( $preview + array( 'post_type' => 'page' ), admin_url( 'edit.php' ) ),
+				'icon'        => 'dashicons-edit-page',
+				'title'       => __( 'Edit pages', 'tadl' ),
+				'description' => __( 'Arrange the content and layout of a page with WordPress blocks and patterns.', 'tadl' ),
+			),
+		) + $shortcuts;
+	}
+	?>
+	<div class="tadl-options-shortcuts">
+		<?php foreach ( $shortcuts as $key => $shortcut ) : ?>
+			<?php $id = 'tadl-options-shortcut-' . $key; ?>
+			<a class="tadl-options-shortcut<?php echo 'pages' === $key ? ' tadl-options-shortcut-pages' : ''; ?>"
+				href="<?php echo esc_url( $shortcut['url'] ); ?>"
+				aria-labelledby="<?php echo esc_attr( $id ); ?>" aria-describedby="<?php echo esc_attr( $id . '-description' ); ?>">
+				<span class="dashicons <?php echo esc_attr( $shortcut['icon'] ); ?>" aria-hidden="true"></span>
+				<span class="tadl-options-shortcut-copy">
+					<span class="tadl-options-shortcut-title" id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $shortcut['title'] ); ?></span>
+					<span class="tadl-options-shortcut-description" id="<?php echo esc_attr( $id . '-description' ); ?>"><?php echo esc_html( $shortcut['description'] ); ?></span>
+				</span>
+				<span class="dashicons dashicons-arrow-right-alt2 tadl-options-shortcut-arrow" aria-hidden="true"></span>
+			</a>
+		<?php endforeach; ?>
+	</div>
 	<?php
 }
 
@@ -194,32 +302,70 @@ function tadl_render_theme_options_page() {
 		wp_die( esc_html__( 'You are not allowed to edit theme options for this site.', 'tadl' ), '', array( 'response' => 403 ) );
 	}
 
-	$preview = tadl_theme_preview_args();
-	$action  = add_query_arg( $preview, admin_url( 'options.php' ) );
-	$home    = add_query_arg( $preview, home_url( '/' ) );
-	$editor  = admin_url( 'site-editor.php' );
+	$preview    = tadl_theme_preview_args();
+	$action     = add_query_arg( $preview, admin_url( 'options.php' ) );
+	$home       = add_query_arg( $preview, home_url( '/' ) );
+	$sections   = tadl_theme_options_sections();
+	$visibility = tadl_get_section_visibility();
 	?>
-	<div class="wrap">
-		<h1><?php esc_html_e( 'TADL Options', 'tadl' ); ?></h1>
+	<div class="tadl-options wrap" data-tadl-options>
+		<header class="tadl-options-header">
+			<div class="tadl-options-heading">
+				<img class="tadl-options-wordmark" src="<?php echo esc_url( get_theme_file_uri( 'assets/tadl-logo.svg' ) ); ?>" alt="" width="397" height="141">
+				<div class="tadl-options-heading-copy">
+					<h1><?php esc_html_e( 'TADL Options', 'tadl' ); ?></h1>
+					<p><?php esc_html_e( 'Manage search and the sections visitors see across your library site.', 'tadl' ); ?></p>
+				</div>
+			</div>
+			<a class="tadl-options-preview" href="<?php echo esc_url( $home ); ?>">
+				<span class="dashicons dashicons-visibility" aria-hidden="true"></span>
+				<?php esc_html_e( 'Preview site', 'tadl' ); ?>
+			</a>
+		</header>
+		<hr class="wp-header-end">
 		<?php settings_errors(); ?>
-		<form action="<?php echo esc_url( $action ); ?>" method="post">
-			<?php
-			settings_fields( 'tadl-options' );
-			do_settings_sections( 'tadl-options' );
-			?>
-			<p class="submit">
-				<?php submit_button( null, 'primary', 'submit', false ); ?>
-				<a class="button" href="<?php echo esc_url( $home ); ?>"><?php esc_html_e( 'Preview site', 'tadl' ); ?></a>
-			</p>
+		<form class="tadl-options-form" action="<?php echo esc_url( $action ); ?>" method="post" data-tadl-form>
+			<?php settings_fields( 'tadl-options' ); ?>
+			<div class="tadl-options-layout">
+				<nav class="tadl-options-nav" aria-label="<?php esc_attr_e( 'Theme options sections', 'tadl' ); ?>">
+					<?php foreach ( $sections as $key => $section ) : ?>
+						<a href="<?php echo esc_attr( '#tadl-options-' . $key ); ?>" data-tadl-section="<?php echo esc_attr( $key ); ?>">
+							<span class="dashicons <?php echo esc_attr( $section['icon'] ); ?>" aria-hidden="true"></span>
+							<span class="tadl-options-nav-label"><?php echo esc_html( $section['title'] ); ?></span>
+						</a>
+					<?php endforeach; ?>
+				</nav>
+				<div class="tadl-options-main">
+					<?php foreach ( $sections as $key => $section ) : ?>
+						<?php $panel_id = 'tadl-options-' . $key; ?>
+						<section class="tadl-options-panel" id="<?php echo esc_attr( $panel_id ); ?>" aria-labelledby="<?php echo esc_attr( $panel_id . '-title' ); ?>" data-tadl-panel="<?php echo esc_attr( $key ); ?>">
+							<div class="tadl-options-panel-heading">
+								<h2 id="<?php echo esc_attr( $panel_id . '-title' ); ?>"><?php echo esc_html( $section['title'] ); ?></h2>
+								<p><?php echo esc_html( $section['description'] ); ?></p>
+							</div>
+							<?php if ( 'header' === $key ) : ?>
+								<?php tadl_render_search_mode_field(); ?>
+							<?php endif; ?>
+							<?php if ( isset( $section['fields'] ) ) : ?>
+								<div class="tadl-options-card">
+									<h3><?php echo esc_html( $section['card_title'] ); ?></h3>
+									<?php foreach ( $section['fields'] as $field => list( $label, $description ) ) : ?>
+										<?php tadl_render_visibility_field( $field, $label, $description, $visibility[ $field ] ); ?>
+									<?php endforeach; ?>
+								</div>
+							<?php endif; ?>
+							<?php if ( 'editor' === $key ) : ?>
+								<?php tadl_render_editor_shortcuts( $preview ); ?>
+							<?php endif; ?>
+						</section>
+					<?php endforeach; ?>
+					<div class="tadl-options-actions">
+						<span role="status" data-tadl-dirty hidden><?php esc_html_e( 'Unsaved changes', 'tadl' ); ?></span>
+						<button class="button button-primary tadl-options-save" type="submit"><?php esc_html_e( 'Save Changes', 'tadl' ); ?></button>
+					</div>
+				</div>
+			</div>
 		</form>
-		<h2><?php esc_html_e( 'Site Editor', 'tadl' ); ?></h2>
-		<p><?php esc_html_e( 'Edit site branding and navigation in the header and footer. Use Styles for colors and typography, and Templates for page layouts.', 'tadl' ); ?></p>
-		<p>
-			<a class="button" href="<?php echo esc_url( add_query_arg( $preview + array( 'postType' => 'wp_template_part' ), $editor ) ); ?>"><?php esc_html_e( 'Header and footer', 'tadl' ); ?></a>
-			<a class="button" href="<?php echo esc_url( add_query_arg( $preview + array( 'postType' => 'wp_navigation' ), $editor ) ); ?>"><?php esc_html_e( 'Navigation', 'tadl' ); ?></a>
-			<a class="button" href="<?php echo esc_url( add_query_arg( $preview + array( 'path' => '/wp_global_styles' ), $editor ) ); ?>"><?php esc_html_e( 'Global styles', 'tadl' ); ?></a>
-			<a class="button" href="<?php echo esc_url( add_query_arg( $preview + array( 'postType' => 'wp_template' ), $editor ) ); ?>"><?php esc_html_e( 'Templates', 'tadl' ); ?></a>
-		</p>
 	</div>
 	<?php
 }

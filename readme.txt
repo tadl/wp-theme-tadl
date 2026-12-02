@@ -2,7 +2,7 @@
 Requires at least: 6.4
 Requires PHP: 7.4
 Tested up to: 7.1.5
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,9 @@ TADL provides a branded masthead, responsive library navigation, and native Word
 * Open Sans and Merriweather Sans use the SIL Open Font License 1.1. License notices are included in assets/fonts/.
 
 == Changelog ==
+
+= 0.1.1 =
+* Redesigned TADL Options with dedicated sections, clearer search choices, and shortcuts to the page and Site Editors.
 
 = 0.1.0 =
 * Introduced the TADL site layouts, shared header and footer, search, and library service patterns.

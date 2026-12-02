@@ -16,7 +16,7 @@ Open **Appearance → TADL Options** to choose which parts of the TADL layout ap
 - **Homepage.** Show or hide Library Services and News & Updates independently.
 - **Footer.** Show or hide the branch graphic.
 
-Select **Save Changes** to apply your choices. Use the Site Editor links on the same screen to edit global styles, templates, or navigation.
+Select **Save Changes** to apply your choices, then use **Preview site** to see them. In the **Site Editor** section, use **Edit pages** for individual pages or open the tools for shared templates, navigation, and global styles.
 
 ## Edit the site
 
