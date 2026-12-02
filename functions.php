@@ -21,10 +21,12 @@ function tadl_register_theme_blocks() {
 }
 add_action( 'init', 'tadl_register_theme_blocks' );
 
-function tadl_enqueue_theme_styles() {
-	wp_enqueue_style( 'tadl', get_theme_file_uri( 'style.css' ), array(), wp_get_theme( get_template() )->get( 'Version' ) );
+function tadl_enqueue_theme_assets() {
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	wp_enqueue_style( 'tadl', get_theme_file_uri( 'style.css' ), array(), $version );
+	wp_enqueue_script( 'tadl-back-to-top', get_theme_file_uri( 'assets/back-to-top.js' ), array(), $version, true );
 }
-add_action( 'wp_enqueue_scripts', 'tadl_enqueue_theme_styles' );
+add_action( 'wp_enqueue_scripts', 'tadl_enqueue_theme_assets' );
 
 /**
  * Send the header's Catalog searches to Aspen. WordPress handles Website searches.

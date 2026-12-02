@@ -1,7 +1,7 @@
 /*
 Theme Name: TADL
 Description: A WordPress block theme based on the Traverse Area District Library website.
-Version: 0.1.1
+Version: 0.1.2
 Requires at least: 6.4
 Requires PHP: 7.4
 Author: Traverse Area District Library
@@ -539,6 +539,41 @@ a {
 	margin-block-start: 1.5rem;
 	border-block-start: 1px solid rgba(255, 255, 255, 0.45);
 	padding-block-start: 0.95rem;
+}
+
+.tadl-footer .tadl-back-to-top.is-floating:not([hidden]) {
+	position: fixed;
+	z-index: 3;
+	right: max(1rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	inline-size: 3rem;
+	block-size: 3rem;
+	border: 1px solid #ffffff80;
+	border-radius: 50%;
+	color: var(--wp--preset--color--white);
+	background: var(--wp--preset--color--navy);
+	box-shadow: 0 3px 12px #0b2f5750;
+}
+
+.tadl-footer .tadl-back-to-top.is-floating::before {
+	inline-size: 0.75rem;
+	block-size: 0.75rem;
+	border: solid currentColor;
+	border-width: 2px 0 0 2px;
+	transform: translateY(0.16rem) rotate(45deg);
+	content: "";
+}
+
+.tadl-footer .tadl-back-to-top.is-floating:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--gold);
+}
+
+.tadl-footer .tadl-back-to-top.is-floating:focus-visible {
+	outline-color: var(--tadl-focus);
 }
 
 @media (max-width: 781px) {

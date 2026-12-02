@@ -58,7 +58,7 @@
 		<p><?php esc_html_e( 'Traverse Area District Library', 'tadl' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:paragraph -->
-		<p><a href="#top"><?php esc_html_e( 'Back to top', 'tadl' ); ?></a></p>
+		<p><a class="tadl-back-to-top" href="#top"><?php esc_html_e( 'Back to top', 'tadl' ); ?></a></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
