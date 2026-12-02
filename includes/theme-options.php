@@ -30,6 +30,27 @@ function tadl_sanitize_search_mode( $value ) {
 	return tadl_get_search_mode();
 }
 
+function tadl_navigation_mode_choices() {
+	return array(
+		'simple' => __( 'Simple dropdowns', 'tadl' ),
+		'mega'   => __( 'Mega menus', 'tadl' ),
+	);
+}
+
+function tadl_get_navigation_mode() {
+	$value = get_option( 'tadl_navigation_mode', 'simple' );
+	return is_string( $value ) && isset( tadl_navigation_mode_choices()[ $value ] ) ? $value : 'simple';
+}
+
+function tadl_sanitize_navigation_mode( $value ) {
+	if ( is_string( $value ) && isset( tadl_navigation_mode_choices()[ $value ] ) ) {
+		return $value;
+	}
+
+	add_settings_error( 'tadl_navigation_mode', 'tadl_invalid_navigation_mode', __( 'Choose an available navigation mode.', 'tadl' ) );
+	return tadl_get_navigation_mode();
+}
+
 function tadl_default_section_visibility() {
 	return array(
 		'utility_links'      => true,
@@ -86,6 +107,16 @@ function tadl_register_theme_options() {
 
 	register_setting(
 		'tadl-options',
+		'tadl_navigation_mode',
+		array(
+			'type'              => 'string',
+			'default'           => 'simple',
+			'sanitize_callback' => 'tadl_sanitize_navigation_mode',
+		)
+	);
+
+	register_setting(
+		'tadl-options',
 		'tadl_section_visibility',
 		array(
 			'type'              => 'array',
@@ -132,7 +163,7 @@ function tadl_theme_options_sections() {
 	return array(
 		'header'   => array(
 			'title'       => __( 'Header', 'tadl' ),
-			'description' => __( 'Set what visitors can search and which links appear at the top of the site.', 'tadl' ),
+			'description' => __( 'Configure search, navigation, and links at the top of the site.', 'tadl' ),
 			'icon'        => 'dashicons-layout',
 			'card_title'  => __( 'Header links', 'tadl' ),
 			'fields'      => array(
@@ -182,8 +213,25 @@ function tadl_theme_options_sections() {
 	);
 }
 
+function tadl_render_radio_choices( $name, $mode, $choices, $descriptions ) {
+	?>
+	<div class="tadl-options-radio-grid">
+		<?php foreach ( $choices as $value => $label ) : ?>
+			<?php $id = $name . '_' . $value; ?>
+			<label class="tadl-options-radio" for="<?php echo esc_attr( $id ); ?>">
+				<input type="radio" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>"
+					aria-labelledby="<?php echo esc_attr( $id . '_title' ); ?>" aria-describedby="<?php echo esc_attr( $id . '_description' ); ?>" <?php checked( $mode, $value ); ?>>
+				<span class="tadl-options-radio-copy">
+					<span class="tadl-options-radio-title" id="<?php echo esc_attr( $id . '_title' ); ?>"><?php echo esc_html( $label ); ?></span>
+					<span class="tadl-options-radio-description" id="<?php echo esc_attr( $id . '_description' ); ?>"><?php echo esc_html( $descriptions[ $value ] ); ?></span>
+				</span>
+			</label>
+		<?php endforeach; ?>
+	</div>
+	<?php
+}
+
 function tadl_render_search_mode_field() {
-	$mode         = tadl_get_search_mode();
 	$descriptions = array(
 		'both'    => __( 'Let visitors choose between the two search destinations.', 'tadl' ),
 		'catalog' => __( 'Search the library catalog for books and other materials.', 'tadl' ),
@@ -194,19 +242,39 @@ function tadl_render_search_mode_field() {
 	<div class="tadl-options-card">
 		<fieldset>
 			<legend><?php esc_html_e( 'Header search', 'tadl' ); ?></legend>
-			<div class="tadl-options-radio-grid">
-				<?php foreach ( tadl_search_mode_choices() as $value => $label ) : ?>
-					<?php $id = 'tadl_search_mode_' . $value; ?>
-					<label class="tadl-options-radio" for="<?php echo esc_attr( $id ); ?>">
-						<input type="radio" id="<?php echo esc_attr( $id ); ?>" name="tadl_search_mode" value="<?php echo esc_attr( $value ); ?>"
-							aria-labelledby="<?php echo esc_attr( $id . '_title' ); ?>" aria-describedby="<?php echo esc_attr( $id . '_description' ); ?>" <?php checked( $mode, $value ); ?>>
-						<span class="tadl-options-radio-copy">
-							<span class="tadl-options-radio-title" id="<?php echo esc_attr( $id . '_title' ); ?>"><?php echo esc_html( $label ); ?></span>
-							<span class="tadl-options-radio-description" id="<?php echo esc_attr( $id . '_description' ); ?>"><?php echo esc_html( $descriptions[ $value ] ); ?></span>
-						</span>
-					</label>
-				<?php endforeach; ?>
-			</div>
+			<?php tadl_render_radio_choices( 'tadl_search_mode', tadl_get_search_mode(), tadl_search_mode_choices(), $descriptions ); ?>
+		</fieldset>
+	</div>
+	<?php
+}
+
+function tadl_render_navigation_mode_field( $preview ) {
+	$descriptions = array(
+		'simple' => __( 'Use the standard navigation with links and dropdown submenus.', 'tadl' ),
+		'mega'   => __( 'Organize links into wide panels with columns and optional icons.', 'tadl' ),
+	);
+	$editor = add_query_arg(
+		$preview + array(
+			'postType' => 'wp_template_part',
+			'postId'   => get_stylesheet() . '//mega-navigation',
+			'canvas'   => 'edit',
+		),
+		admin_url( 'site-editor.php' )
+	);
+	?>
+	<div class="tadl-options-card">
+		<fieldset aria-describedby="tadl-navigation-mode-help">
+			<legend><?php esc_html_e( 'Primary navigation style', 'tadl' ); ?></legend>
+			<p id="tadl-navigation-mode-help">
+				<?php
+				printf(
+					/* translators: %s: A link to the Mega navigation template part. */
+					esc_html__( 'The visibility switch below applies to both styles. Edit %s in the Site Editor.', 'tadl' ),
+					'<a href="' . esc_url( $editor ) . '">' . esc_html__( 'Mega navigation', 'tadl' ) . '</a>'
+				);
+				?>
+			</p>
+			<?php tadl_render_radio_choices( 'tadl_navigation_mode', tadl_get_navigation_mode(), tadl_navigation_mode_choices(), $descriptions ); ?>
 		</fieldset>
 	</div>
 	<?php
@@ -243,8 +311,8 @@ function tadl_render_editor_shortcuts( $preview ) {
 		'navigation' => array(
 			'url'         => add_query_arg( $preview + array( 'postType' => 'wp_navigation' ), $editor ),
 			'icon'        => 'dashicons-menu',
-			'title'       => __( 'Navigation', 'tadl' ),
-			'description' => __( 'Manage menus and menu links.', 'tadl' ),
+			'title'       => __( 'Simple navigation', 'tadl' ),
+			'description' => __( 'Manage links and dropdowns in the standard menu.', 'tadl' ),
 		),
 		'styles' => array(
 			'url'         => add_query_arg( $preview + array( 'path' => '/wp_global_styles' ), $editor ),
@@ -314,7 +382,7 @@ function tadl_render_theme_options_page() {
 				<img class="tadl-options-wordmark" src="<?php echo esc_url( get_theme_file_uri( 'assets/tadl-logo.svg' ) ); ?>" alt="" width="397" height="141">
 				<div class="tadl-options-heading-copy">
 					<h1><?php esc_html_e( 'TADL Options', 'tadl' ); ?></h1>
-					<p><?php esc_html_e( 'Manage search and the sections visitors see across your library site.', 'tadl' ); ?></p>
+					<p><?php esc_html_e( 'Manage search, navigation, and the sections visitors see across your library site.', 'tadl' ); ?></p>
 				</div>
 			</div>
 			<a class="tadl-options-preview" href="<?php echo esc_url( $home ); ?>">
@@ -345,6 +413,7 @@ function tadl_render_theme_options_page() {
 							</div>
 							<?php if ( 'header' === $key ) : ?>
 								<?php tadl_render_search_mode_field(); ?>
+								<?php tadl_render_navigation_mode_field( $preview ); ?>
 							<?php endif; ?>
 							<?php if ( isset( $section['fields'] ) ) : ?>
 								<div class="tadl-options-card">

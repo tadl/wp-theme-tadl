@@ -50,6 +50,7 @@
   },
   "templateParts": [
     { "name": "header", "title": "Library header", "area": "header" },
+    { "name": "mega-navigation", "title": "Mega navigation", "area": "header" },
     { "name": "footer", "title": "Library footer", "area": "footer" }
   ]
 }

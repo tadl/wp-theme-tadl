@@ -15,10 +15,6 @@
 	<div class="wp-block-group alignfull tadl-masthead">
 		<!-- wp:group {"className":"tadl-shell tadl-masthead-inner","layout":{"type":"default"}} -->
 		<div class="wp-block-group tadl-shell tadl-masthead-inner">
-			<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"tadl-brand"} -->
-			<figure class="wp-block-image size-full tadl-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/tadl-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Traverse Area District Library home', 'tadl' ); ?>"/></a></figure>
-			<!-- /wp:image -->
-
 			<!-- wp:buttons {"className":"tadl-utilities"} -->
 			<div class="wp-block-buttons tadl-utilities">
 				<!-- wp:button -->
@@ -32,6 +28,10 @@
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
+
+			<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"tadl-brand"} -->
+			<figure class="wp-block-image size-full tadl-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/tadl-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Traverse Area District Library home', 'tadl' ); ?>"/></a></figure>
+			<!-- /wp:image -->
 		</div>
 		<!-- /wp:group -->
 	</div>
